@@ -1,5 +1,10 @@
 name: parallelAndSequential
-on: push
+on:
+  workflow_run:
+    workflows: [Validate files]
+    types:
+      - completed
+
 jobs:
   validate-html:
     runs-on: Ubuntu-latest
