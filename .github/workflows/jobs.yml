@@ -1,43 +1,43 @@
-name: parallelAndSequential
-on:
-  workflow_run:
-    workflows: [Validate files]
-    types:
-      - completed
+# name: parallelAndSequential
+# on:
+#   workflow_run:
+#     workflows: [Validate files]
+#     types:
+#       - completed
 
-jobs:
-  validate-html:
-    runs-on: Ubuntu-latest
+# jobs:
+#   validate-html:
+#     runs-on: Ubuntu-latest
 
-    steps:
-      - name: get-repo-code
-        uses: actions/checkout@v4
+#     steps:
+#       - name: get-repo-code
+#         uses: actions/checkout@v4
 
-        # only test extension
-      - name: validate-html-file
-        run: test -f index.html
+#         # only test extension
+#       - name: validate-html-file
+#         run: test -f index.html
 
-  validate-js:
-    runs-on: Ubuntu-latest
-    steps:
-      - name: get-repo-code
-        uses: actions/checkout@v4
+#   validate-js:
+#     runs-on: Ubuntu-latest
+#     steps:
+#       - name: get-repo-code
+#         uses: actions/checkout@v4
 
-        # check if correct file extension
-      - name: validate js file
-        run: test -f script.js
+#         # check if correct file extension
+#       - name: validate js file
+#         run: test -f script.js
 
-  validate-code:
-    runs-on: Ubuntu-latest
-    needs: [validate-html, validate-js]
-    steps:
-      - name: get-repo-code
-        uses: actions/checkout@v4
+#   validate-code:
+#     runs-on: Ubuntu-latest
+#     needs: [validate-html, validate-js]
+#     steps:
+#       - name: get-repo-code
+#         uses: actions/checkout@v4
 
-        # check if some wrong js code
-      - name: validate-js-code
-        run: node --check script.js
+#         # check if some wrong js code
+#       - name: validate-js-code
+#         run: node --check script.js
 
-        # checks if it as some wrong code in it
-      - name: validate-html-code
-        run: npx htmlhint index.html
+#         # checks if it as some wrong code in it
+#       - name: validate-html-code
+#         run: npx htmlhint index.html

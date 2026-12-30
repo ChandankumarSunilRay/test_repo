@@ -1,11 +1,11 @@
-name: first_workflow
-on:
-  # eather it will work on push or through github run workflow btn on github actions
-  workflow_dispatch:
-jobs:
-  first_jobs:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Hello GitHub Action
-        run: echo "Hello GitHub Action"
+# name: first_workflow
+# on:
+#   # eather it will work on push or through github run workflow btn on github actions
+#   workflow_dispatch:
+# jobs:
+#   first_jobs:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Hello GitHub Action
+#         run: echo "Hello GitHub Action"
 
