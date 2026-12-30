@@ -15,7 +15,7 @@ jobs:
 
         # only test extension
       - name: validate-html-file
-        run: test -f script.html
+        run: test -f index.html
 
   validate-js:
     runs-on: Ubuntu-latest
