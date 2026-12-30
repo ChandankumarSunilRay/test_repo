@@ -1,7 +1,6 @@
 name: first_workflow
 on:
   # eather it will work on push or through github run workflow btn on github actions
-  push:
   workflow_dispatch:
 jobs:
   first_jobs:
