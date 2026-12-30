@@ -1,0 +1,38 @@
+name: parallelAndSequential
+on: push
+jobs:
+  validate-html:
+    runs-on: Ubuntu-latest
+
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+
+        # only test extension
+      - name: validate-html-file
+        run: test -f index.html
+
+  validate-js:
+    runs-on: Ubuntu-latest
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+
+        # check if correct file extension
+      - name: validate js file
+        run: test -f script.js
+
+  validate-code:
+    runs-on: Ubuntu-latest
+    # needs: [validate-html, validate-js]
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v4
+
+        # check if some wrong js code
+      - name: validate-js-code
+        run: node --check script.js
+
+        # checks if it as some wrong code in it
+      - name: validate-html-code
+        run: npx htmlhint index.html
