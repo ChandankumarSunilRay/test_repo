@@ -1,5 +1,11 @@
 name: "first_workflow"
-on: push
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+      - dev
+      - qa
 jobs:
   first-job:
     runs-on: ubuntu-latest
@@ -16,7 +22,10 @@ jobs:
       - name: install dependency
         run: npm ci
 
+      - name: run ESLint check
+        run : npm run lint
+
       - name: make react build
         run: npm run build
 
-        
+
