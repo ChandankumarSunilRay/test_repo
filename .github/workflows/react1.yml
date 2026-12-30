@@ -25,7 +25,7 @@ jobs:
 
         # run lint
       - name: run ESLint check
-        run : npm run lint
+        run: npm run lint
 
       # test cases
       - name: run test cases
@@ -40,7 +40,6 @@ jobs:
         with:
           path: /dist
           retention-days: 7
-
 
   test-job:
     runs-on: ubuntu-latest
@@ -60,7 +59,7 @@ jobs:
 
         # run lint
       - name: run ESLint check
-        run : npm run lint
+        run: npm run lint
 
       # test cases
       - name: run test cases
@@ -69,8 +68,8 @@ jobs:
       - name: make react build
         run: npm run build
 
-
   build-job:
+    needs: [lint-job, test-job]
     runs-on: ubuntu-latest
     steps:
       - name: checkout
@@ -88,7 +87,3 @@ jobs:
 
       - name: make react build
         run: npm run build
-
-
-
-
