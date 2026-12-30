@@ -19,11 +19,17 @@ jobs:
           node-version: 24
           cache: npm
 
+          # intall dependencies ci makes it fast
       - name: install dependency
         run: npm ci
 
+        # run lint
       - name: run ESLint check
         run : npm run lint
+
+      # test cases
+      - name: run test cases
+        run: npm run test
 
       - name: make react build
         run: npm run build
