@@ -12,7 +12,7 @@ jobs:
         run: test -f index.html
 
       - name: validate_js_file
-        run: test -f server.js
+        run: test -f script.js
 
       - name: validate_js_code
         run: node --check script.js
