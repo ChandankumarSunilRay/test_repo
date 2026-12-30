@@ -1,0 +1,8 @@
+name: first_workflow
+on: push
+jobs:
+  first_jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello GitHub Action
+        run: echo "Hello GitHub Action"
